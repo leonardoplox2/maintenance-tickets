@@ -237,3 +237,9 @@ aqui tengo que enviar el avanze pero no entiendo cada campo, los relleno o aun n
 ````text
 ya pero antes de subir al git, quita el guia estudio, y el prompots que sea solo hasta el avanze 1
 ````
+
+## Prompt 7 - 2026-12-23 - Manual push steps
+
+````text
+https://github.com/leonardoplox2/maintenance-tickets.git utikizamos pero ahroa dame el paso a paso aca, para subirlo yo
+````
