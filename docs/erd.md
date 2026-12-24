@@ -106,7 +106,7 @@ deletes them.
 | `CREATED` | NULL | `PENDING` | NULL |
 | `STATUS_CHANGED` | Previous status | New status | Diagnosis, reopening reason, or optional note |
 | `COMMENT` | NULL | NULL | Comment text, required |
-| `ASSIGNED` | NULL | NULL | Text naming the operator, required |
+| `ASSIGNED` | NULL | NULL | Text naming the new operator or saying the ticket was unassigned, required |
 
 ### operators
 
