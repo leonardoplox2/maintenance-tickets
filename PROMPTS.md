@@ -217,3 +217,9 @@ Haz el paso 2 y luego detente: Diseño restante: diagrama de arquitectura, diagr
 ````text
 estamos haceindo todo el dia uno ?
 ````
+
+## Prompt 4 - 2026-12-23 - Stop after Day 1
+
+````text
+solo hasta el dia 1
+````
