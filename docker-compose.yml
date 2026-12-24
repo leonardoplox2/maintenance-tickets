@@ -1,0 +1,32 @@
+services:
+  db:
+    image: mysql:8.4
+    environment: &mysql-env
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports:
+      - "127.0.0.1:${DB_PORT}:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck: &mysql-health
+      # TCP, because the temporary server used during setup only listens on a socket.
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD -e 'SELECT 1' $$MYSQL_DATABASE"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  # Disposable database for the tests, kept in memory: docker compose --profile test up -d --wait db-test
+  db-test:
+    image: mysql:8.4
+    profiles: [test]
+    environment: *mysql-env
+    ports:
+      - "127.0.0.1:${TEST_DB_PORT}:3306"
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck: *mysql-health
+
+volumes:
+  db-data:
