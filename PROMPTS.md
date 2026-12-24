@@ -267,3 +267,15 @@ o sea me refiere que no vaya en la parte del git, pero si lo vamos a utulizar cl
 ````text
 lo dejo ahi nomas la guia entonces?
 ````
+
+## Prompt 12 - 2026-12-23 - Professional prompt versions
+
+````text
+Quisiera saber si los prompts que te envío, bueno, quiero que tú los conviertas en un prompt profesional para que vea que estoy trabajando con unos prompts.
+````
+
+## Prompt 13 - 2026-12-23 - Cancel the previous request
+
+````text
+no, cancela esa ocpion
+````
