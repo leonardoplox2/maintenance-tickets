@@ -211,3 +211,9 @@ Estamos en el Día 1. Ejecuta la Fase 0 y continúa directamente con la Fase 1, 
 ````text
 Haz el paso 2 y luego detente: Diseño restante: diagrama de arquitectura, diagrama de estados y mockup
 ````
+
+## Prompt 3 - 2026-12-23 - Schedule check
+
+````text
+estamos haceindo todo el dia uno ?
+````
