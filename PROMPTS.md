@@ -205,3 +205,9 @@ Antes de la entrega, muéstrame una tabla de R2.1 a R2.12 y el bonus con: puntos
 # EMPIEZA AHORA
 Estamos en el Día 1. Ejecuta la Fase 0 y continúa directamente con la Fase 1, salvo que necesites mis respuestas. Al terminar los dos entregables de hoy, detente y espera mi aprobación.
 ````
+
+## Prompt 2 - 2026-12-23 - Phase 2, remaining design
+
+````text
+Haz el paso 2 y luego detente: Diseño restante: diagrama de arquitectura, diagrama de estados y mockup
+````
