@@ -255,3 +255,9 @@ The message quoted the study notes section of Prompt 1, left out here as request
 ````text
 esta parte del prompot no me gustaria que vaya
 ````
+
+## Prompt 10 - 2026-12-23 - Clarify the prompt log edit
+
+````text
+o sea me refiere que no vaya en la parte del git, pero si lo vamos a utulizar claro para la guia de explicacion
+````
