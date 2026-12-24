@@ -1,8 +1,9 @@
 # AI Prompts
 
 This project was built with an AI coding assistant (Claude Code). This file records every prompt
-used, in order. Prompts are kept verbatim in their original language (Spanish); everything else in
-the repository is in English.
+used, in order. Prompts are kept verbatim in their original language (Spanish), except for a section
+about personal study notes that was left out of Prompt 1. Everything else in the repository is in
+English.
 
 ## Prompt 1 - 2026-12-23 - Project brief, Phases 0 and 1
 
@@ -187,17 +188,6 @@ Fase 8 - Calidad y entrega: prueba de punta a punta, seguridad, concurrencia, re
 DÍAS 3 Y 4 - MARGEN
 
 Fase 9 - Sustentación: correcciones finales, guion en inglés de 5 a 7 minutos, 15 preguntas probables del comité con respuestas y el reto técnico más difícil, basado en lo que realmente ocurrió.
-
-# GUÍA PASO A PASO PARA APRENDER
-Al cerrar cada fase, explícame en español y con palabras simples, según lo que aplique:
-1. Qué construimos y qué requisito (R2.x) cubre.
-2. Qué hace cada archivo importante.
-3. El recorrido de los datos, desde el clic hasta MySQL y de vuelta.
-4. Por qué lo hicimos así y qué alternativa descartamos.
-5. Comandos exactos para ejecutarlo y qué debo ver.
-6. Tres preguntas para comprobar que entendí.
-
-Acumula todo en GUIA_ESTUDIO.md, agregado a .gitignore porque la documentación del repositorio debe estar en inglés.
 
 # CRITERIOS DE ACEPTACIÓN
 - [ ] Un ticket recorre PENDING -> IN_PROGRESS -> RESOLVED y cada paso queda en el historial.
