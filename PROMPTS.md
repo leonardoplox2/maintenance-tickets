@@ -297,3 +297,9 @@ sigamos
 ````text
 cuales son las tareas para el dia 2?
 ````
+
+## Prompt 17 - 2026-12-24 - Phase 4, backend
+
+````text
+Haz el paso 4 y luego detente: Fase 4: backend con dominio, servicios, repositorios, endpoints, errores y pruebas
+````
