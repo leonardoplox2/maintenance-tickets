@@ -261,3 +261,9 @@ esta parte del prompot no me gustaria que vaya
 ````text
 o sea me refiere que no vaya en la parte del git, pero si lo vamos a utulizar claro para la guia de explicacion
 ````
+
+## Prompt 11 - 2026-12-23 - Study guide question
+
+````text
+lo dejo ahi nomas la guia entonces?
+````
