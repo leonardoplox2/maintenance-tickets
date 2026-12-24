@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maintenance tickets - mockup</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<!-- Design mockup with sample data. It is not the application: nothing is saved. -->
+<header class="top">
+  <a class="brand" href="#board" aria-label="Fractal, go to the board">
+    <span>FR</span><svg viewBox="0 0 20 18" aria-hidden="true"><path d="M10 3 17 15.5H3z"/></svg><span>CT</span><svg viewBox="0 0 20 18" aria-hidden="true"><path d="M10 3 17 15.5H3z"/></svg><span>L</span>
+  </a>
+  <h1>Maintenance tickets</h1>
+  <label class="acting">Acting as
+    <select><option>Ana Torres</option><option>Luis Vega</option><option>Marta Rojas</option></select>
+  </label>
+</header>
+
+<main id="main">
+  <form class="new" aria-labelledby="new-title">
+    <h2 id="new-title">New ticket</h2>
+    <label>Title <input value="ATM out of service"></label>
+    <label>Equipment or site <input value="ATM-0451" aria-describedby="asset-help"></label>
+    <p class="help" id="asset-help">For example, ATM-0451</p>
+    <label>Description <textarea rows="4">The screen does not respond and the card slot is blocked.</textarea></label>
+    <label>Reported by <input value="Carla Medina"></label>
+    <button class="primary" type="button">Create ticket</button>
+    <a class="quiet close-new" href="#board">Cancel</a>
+  </form>
+
+  <section class="work" aria-label="Ticket board">
+    <a class="primary open-new" href="#new">New ticket</a>
+    <div class="filters">
+      <label>Status <select><option>All statuses</option><option>Pending</option><option>In progress</option><option>Resolved</option></select></label>
+      <label>Created from <input type="date" value="2026-12-01"></label>
+      <label>Created to <input type="date" value="2026-12-24"></label>
+      <button class="quiet" type="button">Clear filters</button>
+    </div>
+    <nav class="tabs" aria-label="Columns">
+      <button type="button" aria-pressed="true">Pending <b>2</b></button><button type="button" aria-pressed="false">In progress <b>1</b></button><button type="button" aria-pressed="false">Resolved <b>2</b></button>
+    </nav>
+    <div class="board" id="board-columns"></div>
+  </section>
+
+  <section class="states" aria-label="Interface states">
+    <article><h2>Loading</h2><div class="column pending"><h3><span class="chip">Pending</span></h3><div class="card skeleton"></div><div class="card skeleton"></div></div></article>
+    <article><h2>Empty</h2><div class="column progress"><h3><span class="chip">In progress</span><span class="count">0</span></h3><p class="empty"><b>No tickets in progress</b>Open a pending ticket and start work on it.</p></div></article>
+    <article><h2>No results</h2><div class="column resolved"><h3><span class="chip">Resolved</span><span class="count">0</span></h3><p class="empty"><b>No tickets match the filters</b><button class="quiet" type="button">Clear filters</button></p></div></article>
+    <article><h2>Error</h2><div class="column"><div class="alert"><b>Tickets could not be loaded</b>Check your connection and try again.<button class="secondary" type="button">Try again</button></div></div></article>
+  </section>
+</main>
+
+<div class="scrim"></div>
+<aside class="panel" role="dialog" aria-modal="true" aria-labelledby="ticket-title"></aside>
+<div class="toast" role="status"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg><span></span></div>
+<script src="mockup.js"></script>
+</body>
+</html>
