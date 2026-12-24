@@ -309,3 +309,31 @@ Haz el paso 4 y luego detente: Fase 4: backend con dominio, servicios, repositor
 ````text
 Haz el paso 5 y luego detente: Fase 5 - Frontend: formulario, tablero, detalle, historial y conexión con la API
 ````
+
+## Prompt 19 - 2026-12-24 - Dev server already running
+
+````text
+(.venv) PS C:\Proyectos\Reto-tecnico> cd C:\Proyectos\Reto-tecnico\frontend; npm run dev
+
+> maintenance-tickets-frontend@1.0.0 dev
+> vite
+
+error when starting dev server:
+  Plugin: vite:command-lock
+  Error: Found another Vite dev process for this project at http://localhost:5173/ (PID 18504).
+  Pass --bypass-lock to bypass this check.
+      at scanCommandLocks (file:///C:/Proyectos/Reto-tecnico/frontend/node_modules/vite/dist/node/cli.js:751:9)
+      at async Object.publish (file:///C:/Proyectos/Reto-tecnico/frontend/node_modules/vite/dist/node/cli.js:818:4)
+      at async BasicMinimalPluginContext.configureServer (file:///C:/Proyectos/Reto-tecnico/frontend/node_modules/vite/dist/node/cli.js:862:3)
+      at async applyMiddlewares (file:///C:/Proyectos/Reto-tecnico/frontend/node_modules/vite/dist/node/chunks/node.js:26939:84)
+      at async _createServer (file:///C:/Proyectos/Reto-tecnico/frontend/node_modules/vite/dist/node/chunks/node.js:26851:3)
+      at async CAC.<anonymous> (file:///C:/Proyectos/Reto-tecnico/frontend/node_modules/vite/dist/node/cli.js:975:18) {
+    plugin: 'vite:command-lock',
+    hook: 'configureServer'
+````
+
+## Prompt 20 - 2026-12-24 - Day 2 status
+
+````text
+listo entonces ya estan la fase dedl dia 2?
+````
