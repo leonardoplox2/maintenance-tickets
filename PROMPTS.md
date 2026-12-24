@@ -303,3 +303,9 @@ cuales son las tareas para el dia 2?
 ````text
 Haz el paso 4 y luego detente: Fase 4: backend con dominio, servicios, repositorios, endpoints, errores y pruebas
 ````
+
+## Prompt 18 - 2026-12-24 - Phase 5, frontend
+
+````text
+Haz el paso 5 y luego detente: Fase 5 - Frontend: formulario, tablero, detalle, historial y conexión con la API
+````
