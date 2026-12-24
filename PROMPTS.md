@@ -1,9 +1,11 @@
 # AI Prompts
 
-This project was built with an AI coding assistant (Claude Code). This file records every prompt
-used, in order. Prompts are kept verbatim in their original language (Spanish), except for a section
-about personal study notes that was left out of Prompt 1. Everything else in the repository is in
-English.
+This project was built with an AI coding assistant (Claude Code). This file has the prompts that
+defined and built it, in order and in their original language (Spanish). They are verbatim, except
+for a section about personal study notes that was left out of Prompt 1.
+
+Short chat messages are not included: questions about the schedule, publishing steps, running the
+project locally and edits to this file. Everything else in the repository is in English.
 
 ## Prompt 1 - 2026-12-23 - Project brief, Phases 0 and 1
 
@@ -212,128 +214,19 @@ Estamos en el Día 1. Ejecuta la Fase 0 y continúa directamente con la Fase 1, 
 Haz el paso 2 y luego detente: Diseño restante: diagrama de arquitectura, diagrama de estados y mockup
 ````
 
-## Prompt 3 - 2026-12-23 - Schedule check
+## Phase 3, database - 2026-12-24
 
-````text
-estamos haceindo todo el dia uno ?
-````
+This phase had no prompt of its own. It was started with a short "continue" message and follows the
+database section of Prompt 1.
 
-## Prompt 4 - 2026-12-23 - Stop after Day 1
-
-````text
-solo hasta el dia 1
-````
-
-## Prompt 5 - 2026-12-23 - Day 1 submission form
-
-Attached: two screenshots of the submission form.
-
-````text
-aqui tengo que enviar el avanze pero no entiendo cada campo, los relleno o aun no?
-````
-
-## Prompt 6 - 2026-12-23 - Publish only Day 1
-
-````text
-ya pero antes de subir al git, quita el guia estudio, y el prompots que sea solo hasta el avanze 1
-````
-
-## Prompt 7 - 2026-12-23 - Manual push steps
-
-````text
-https://github.com/leonardoplox2/maintenance-tickets.git utikizamos pero ahroa dame el paso a paso aca, para subirlo yo
-````
-
-## Prompt 8 - 2026-12-23 - Push confirmation
-
-Attached: a screenshot of the published repository, with no text.
-
-## Prompt 9 - 2026-12-23 - Edit the prompt log
-
-The message quoted the study notes section of Prompt 1, left out here as requested.
-
-````text
-esta parte del prompot no me gustaria que vaya
-````
-
-## Prompt 10 - 2026-12-23 - Clarify the prompt log edit
-
-````text
-o sea me refiere que no vaya en la parte del git, pero si lo vamos a utulizar claro para la guia de explicacion
-````
-
-## Prompt 11 - 2026-12-23 - Study guide question
-
-````text
-lo dejo ahi nomas la guia entonces?
-````
-
-## Prompt 12 - 2026-12-23 - Professional prompt versions
-
-````text
-Quisiera saber si los prompts que te envío, bueno, quiero que tú los conviertas en un prompt profesional para que vea que estoy trabajando con unos prompts.
-````
-
-## Prompt 13 - 2026-12-23 - Cancel the previous request
-
-````text
-no, cancela esa ocpion
-````
-
-## Prompt 14 - 2026-12-23 - End of the day
-
-````text
-listo seguimos mañana con el dia 2
-````
-
-## Prompt 15 - 2026-12-24 - Start Day 2
-
-````text
-sigamos
-````
-
-## Prompt 16 - 2026-12-24 - Day 2 tasks
-
-````text
-cuales son las tareas para el dia 2?
-````
-
-## Prompt 17 - 2026-12-24 - Phase 4, backend
+## Prompt 3 - 2026-12-24 - Phase 4, backend
 
 ````text
 Haz el paso 4 y luego detente: Fase 4: backend con dominio, servicios, repositorios, endpoints, errores y pruebas
 ````
 
-## Prompt 18 - 2026-12-24 - Phase 5, frontend
+## Prompt 4 - 2026-12-24 - Phase 5, frontend
 
 ````text
 Haz el paso 5 y luego detente: Fase 5 - Frontend: formulario, tablero, detalle, historial y conexión con la API
-````
-
-## Prompt 19 - 2026-12-24 - Dev server already running
-
-````text
-(.venv) PS C:\Proyectos\Reto-tecnico> cd C:\Proyectos\Reto-tecnico\frontend; npm run dev
-
-> maintenance-tickets-frontend@1.0.0 dev
-> vite
-
-error when starting dev server:
-  Plugin: vite:command-lock
-  Error: Found another Vite dev process for this project at http://localhost:5173/ (PID 18504).
-  Pass --bypass-lock to bypass this check.
-      at scanCommandLocks (file:///C:/Proyectos/Reto-tecnico/frontend/node_modules/vite/dist/node/cli.js:751:9)
-      at async Object.publish (file:///C:/Proyectos/Reto-tecnico/frontend/node_modules/vite/dist/node/cli.js:818:4)
-      at async BasicMinimalPluginContext.configureServer (file:///C:/Proyectos/Reto-tecnico/frontend/node_modules/vite/dist/node/cli.js:862:3)
-      at async applyMiddlewares (file:///C:/Proyectos/Reto-tecnico/frontend/node_modules/vite/dist/node/chunks/node.js:26939:84)
-      at async _createServer (file:///C:/Proyectos/Reto-tecnico/frontend/node_modules/vite/dist/node/chunks/node.js:26851:3)
-      at async CAC.<anonymous> (file:///C:/Proyectos/Reto-tecnico/frontend/node_modules/vite/dist/node/cli.js:975:18) {
-    plugin: 'vite:command-lock',
-    hook: 'configureServer'
-````
-
-## Prompt 20 - 2026-12-24 - Day 2 status
-
-````text
-listo entonces ya estan la fase dedl dia 2?
 ````
