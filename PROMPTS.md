@@ -247,3 +247,11 @@ https://github.com/leonardoplox2/maintenance-tickets.git utikizamos pero ahroa d
 ## Prompt 8 - 2026-12-23 - Push confirmation
 
 Attached: a screenshot of the published repository, with no text.
+
+## Prompt 9 - 2026-12-23 - Edit the prompt log
+
+The message quoted the study notes section of Prompt 1, left out here as requested.
+
+````text
+esta parte del prompot no me gustaria que vaya
+````
