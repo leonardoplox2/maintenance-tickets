@@ -231,3 +231,9 @@ Attached: two screenshots of the submission form.
 ````text
 aqui tengo que enviar el avanze pero no entiendo cada campo, los relleno o aun no?
 ````
+
+## Prompt 6 - 2026-12-23 - Publish only Day 1
+
+````text
+ya pero antes de subir al git, quita el guia estudio, y el prompots que sea solo hasta el avanze 1
+````
