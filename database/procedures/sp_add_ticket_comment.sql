@@ -1,4 +1,4 @@
--- Adds a comment to the ticket history. Errors: TICKET_NOT_FOUND.
+-- Adds a comment to the ticket history. Returns the new event id. Errors: TICKET_NOT_FOUND.
 CREATE PROCEDURE sp_add_ticket_comment(
     IN p_ticket_id BIGINT UNSIGNED,
     IN p_comment VARCHAR(2000) CHARACTER SET utf8mb4,
@@ -21,4 +21,6 @@ BEGIN
     VALUES (p_ticket_id, 'COMMENT', TRIM(p_comment), p_actor, UTC_TIMESTAMP(6));
 
     COMMIT;
+
+    SELECT LAST_INSERT_ID() AS id;
 END
