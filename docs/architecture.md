@@ -86,6 +86,9 @@ tickets, and it does not alter tables that already exist.
   atomic. Reads have no such need, and filters are simpler to build as parameterized queries.
 - **No ORM.** Writes go through stored procedures and there are only a few reads, so an ORM would add
   a layer with little to do.
+- **Date filters use local days.** Dates are stored in UTC, but a ticket created at 8 p.m. in Lima is
+  already on the next day in UTC. The service converts each day using `APP_TIMEZONE`, so filters match
+  the day people see.
 - **No global state library in the frontend.** There is one main screen, and React state is enough.
 
 ## Known limitation

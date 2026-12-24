@@ -153,7 +153,9 @@ All errors use the same body: `{ "error": { "code", "message", "details" } }`.
 | Resolving without a diagnosis | 422 | `DIAGNOSIS_REQUIRED` |
 | Reopening without a reason | 422 | `REASON_REQUIRED` |
 | Missing or malformed input | 422 | `VALIDATION_ERROR` |
+| Assigning an operator that does not exist | 422 | `OPERATOR_NOT_FOUND` |
 | Unexpected failure | 500 | `INTERNAL_ERROR` (details are only logged on the server) |
+| Health check without a database | 503 | `DATABASE_UNAVAILABLE` |
 
 The transition is checked before the comment, so `PENDING` → `RESOLVED` always returns 409, with or
 without a diagnosis.
