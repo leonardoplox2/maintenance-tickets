@@ -68,6 +68,14 @@ client. We avoid it: each stored procedure lives in its own file, and a small Py
 file to the server as one statement. The same script runs locally and on Railway, and it is safe to
 run more than once.
 
+```bash
+cd backend
+python -m app.install_db
+```
+
+It creates missing tables, replaces the stored procedures and adds missing seed rows. It never deletes
+tickets, and it does not alter tables that already exist.
+
 ## Design decisions
 
 - **Monolith instead of microservices.** There is one business area and one database. Splitting it
