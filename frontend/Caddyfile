@@ -10,6 +10,10 @@
 	# In production the API shares the public address with the frontend and has no port of its own.
 	@api path /api/* /health
 	handle @api {
+		# The longest valid request is far smaller. This stops anyone from filling the memory of the API.
+		request_body {
+			max_size 64KB
+		}
 		reverse_proxy api:8000
 	}
 	handle {
@@ -19,6 +23,8 @@
 
 	header {
 		Content-Security-Policy "default-src 'self'; img-src 'self' data:; connect-src 'self' {$VITE_API_URL}; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+		# Browsers ignore it over plain HTTP, so it does not affect local use.
+		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options nosniff
 		Referrer-Policy no-referrer
 		-Server
