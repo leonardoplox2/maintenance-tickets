@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import type { Status, Ticket } from "../api";
+import type { Status, Ticket, TicketFilters } from "../api";
 import { formatAge, STATUS_LABELS, STATUSES } from "../format";
 
 const EMPTY: Record<Status, { title: string; hint: string }> = {
@@ -10,15 +10,17 @@ const EMPTY: Record<Status, { title: string; hint: string }> = {
 };
 
 interface Props {
+  filters: TicketFilters;
   tickets: Ticket[] | null;
   error: string | null;
   onRetry: () => void;
   onSelect: (id: number) => void;
 }
 
-export function Board({ tickets, error, onRetry, onSelect }: Props) {
+export function Board({ filters, tickets, error, onRetry, onSelect }: Props) {
   // Small screens show one column at a time.
-  const [visible, setVisible] = useState<Status>("PENDING");
+  const [selectedTab, setSelectedTab] = useState<Status>("PENDING");
+  const visible = filters.status || selectedTab;
 
   if (error) {
     return (
@@ -32,7 +34,8 @@ export function Board({ tickets, error, onRetry, onSelect }: Props) {
     );
   }
 
-  const columns = STATUSES.map((status) => ({
+  // With a status filter, the other columns would look empty when they are not.
+  const columns = STATUSES.filter((status) => !filters.status || status === filters.status).map((status) => ({
     status,
     tickets: tickets?.filter((ticket) => ticket.status === status),
   }));
@@ -45,7 +48,7 @@ export function Board({ tickets, error, onRetry, onSelect }: Props) {
             key={column.status}
             type="button"
             aria-pressed={column.status === visible}
-            onClick={() => setVisible(column.status)}
+            onClick={() => setSelectedTab(column.status)}
           >
             {STATUS_LABELS[column.status]} <b>{column.tickets?.length}</b>
           </button>
@@ -70,7 +73,9 @@ export function Board({ tickets, error, onRetry, onSelect }: Props) {
             ) : column.tickets.length === 0 ? (
               <p className="empty">
                 <b>{EMPTY[column.status].title}</b>
-                {EMPTY[column.status].hint}
+                {filters.date_from || filters.date_to
+                  ? "No tickets match the filters. Try other dates."
+                  : EMPTY[column.status].hint}
               </p>
             ) : (
               column.tickets.map((ticket) => <TicketCard key={ticket.id} ticket={ticket} onSelect={onSelect} />)

@@ -1,6 +1,8 @@
-import { type SubmitEvent, useCallback, useEffect, useRef, useState } from "react";
+import { type ReactNode, type SubmitEvent, useCallback, useEffect, useRef, useState } from "react";
 
-import { api, ApiError, errorMessage, type HistoryEvent, type Status, type Ticket } from "../api";
+import { api, ApiError, errorMessage, type HistoryEvent, type Operator, type Status, type Ticket } from "../api";
+import { STATUS_LABELS } from "../format";
+import { Assignment } from "./Assignment";
 import { History } from "./History";
 import { StatusActions } from "./StatusActions";
 import { StatusTrack } from "./StatusTrack";
@@ -8,12 +10,15 @@ import { focusFirstError, TextField } from "./TextField";
 
 interface Props {
   ticket: Ticket;
+  operators: Operator[];
   actor: string;
   onChange: (ticket: Ticket) => void;
+  onNotify: (text: string) => void;
   onClose: () => void;
+  children: ReactNode;
 }
 
-export function TicketPanel({ ticket, actor, onChange, onClose }: Props) {
+export function TicketPanel({ ticket, operators, actor, onChange, onNotify, onClose, children }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [history, setHistory] = useState<HistoryEvent[] | null>(null);
   const [historyError, setHistoryError] = useState<string | null>(null);
@@ -42,6 +47,7 @@ export function TicketPanel({ ticket, actor, onChange, onClose }: Props) {
     setActionError(null);
     try {
       onChange(await api.changeStatus(ticket.id, target, comment, actor));
+      onNotify(`Ticket #${ticket.id} moved to ${STATUS_LABELS[target]}`);
     } catch (error) {
       setActionError(
         error instanceof ApiError && error.code === "INVALID_TRANSITION"
@@ -53,8 +59,16 @@ export function TicketPanel({ ticket, actor, onChange, onClose }: Props) {
     setIsSaving(false);
   }
 
+  function confirmAssigned(updated: Ticket) {
+    onChange(updated);
+    const name = updated.assigned_operator_name;
+    onNotify(`Ticket #${updated.id} ${name ? `assigned to ${name}` : "is now unassigned"}`);
+    void refresh();
+  }
+
   return (
     <dialog ref={dialog} className="panel" aria-labelledby="ticket-title" onClose={onClose}>
+      {children}
       <div>
         <div className="row">
           <span className="id">#{ticket.id}</span>
@@ -82,10 +96,7 @@ export function TicketPanel({ ticket, actor, onChange, onClose }: Props) {
         <p className="text">{ticket.description}</p>
         <p className="help">Reported by {ticket.reported_by}</p>
       </div>
-      <div>
-        <h3>Assigned to</h3>
-        <p>{ticket.assigned_operator_name ?? "Unassigned"}</p>
-      </div>
+      <Assignment ticket={ticket} operators={operators} actor={actor} onAssigned={confirmAssigned} />
       <div>
         <h3>History</h3>
         <History events={history} error={historyError} onRetry={refresh} />

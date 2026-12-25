@@ -73,6 +73,7 @@ test("a ticket goes from pending to resolved and keeps its history", async ({ pa
   await panel.getByLabel("Diagnosis").fill("Replaced the card reader.");
   await panel.getByRole("button", { name: "Resolve ticket" }).click();
   await expect(panel.getByRole("button", { name: "Reopen ticket" })).toBeVisible();
+  await expect(page.getByRole("status")).toHaveText(/^Ticket #\d+ moved to Resolved$/);
 
   const events = panel.locator(".history li");
   await expect(events).toHaveText([
@@ -191,4 +192,129 @@ test("no screen scrolls sideways, even with long text", async ({ page, request }
     );
     expect(overflow, `width ${width}`).toEqual([0, 0]);
   }
+});
+
+test("a ticket is assigned to an operator and released again", async ({ page, request }, info) => {
+  const id = await createByApi(request, title);
+  await page.goto("/");
+  await (await card(page, "Pending", title)).click();
+  const panel = page.getByRole("dialog", { name: title });
+  const assignee = panel.getByLabel("Assigned to");
+  const events = panel.locator(".history li");
+
+  await assignee.selectOption("Luis Vega");
+  await expect(page.getByRole("status")).toHaveText(`Ticket #${id} assigned to Luis Vega`);
+  await expect(events.first()).toHaveText(/Assignment changed by Ana Torres.*Assigned to Luis Vega/);
+  await page.screenshot({ path: info.outputPath("assigned.png") });
+
+  await page.keyboard.press("Escape");
+  await expect(await card(page, "Pending", title)).toContainText("Luis Vega");
+
+  await (await card(page, "Pending", title)).click();
+  await assignee.selectOption("Unassigned");
+  await expect(page.getByRole("status")).toHaveText(`Ticket #${id} is now unassigned`);
+  await expect(events).toHaveCount(3);
+});
+
+test("a failed assignment keeps the previous operator and says why", async ({ page, request }) => {
+  await createByApi(request, title);
+  await page.route("**/assignment", (route) => route.abort());
+  await page.goto("/");
+  await (await card(page, "Pending", title)).click();
+
+  const panel = page.getByRole("dialog", { name: title });
+  await panel.getByLabel("Assigned to").selectOption("Luis Vega");
+  await expect(panel.getByRole("alert")).toContainText("The server cannot be reached");
+  await expect(panel.getByLabel("Assigned to").locator("option:checked")).toHaveText("Unassigned");
+});
+
+test("the status filter shows one column and can be cleared", async ({ page, request }) => {
+  await createByApi(request, title, START);
+  await page.goto("/");
+  const board = page.getByRole("region", { name: "Ticket board" });
+
+  await board.getByLabel("Status").selectOption("In progress");
+  await expect(page.getByRole("region", { name: "In progress" }).getByRole("button", { name: title })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Pending" })).toHaveCount(0);
+
+  await board.getByRole("button", { name: "Clear filters" }).click();
+  await expect(board.getByLabel("Status").locator("option:checked")).toHaveText("All statuses");
+  await expect(page.getByRole("region", { name: "Resolved", includeHidden: true })).toHaveCount(1);
+});
+
+test("the date filter uses the day in Lima, both ends included", async ({ page, request }, info) => {
+  await createByApi(request, title);
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Lima" }).format();
+  await page.goto("/");
+  await expect(await card(page, "Pending", title)).toBeVisible();
+
+  await page.getByLabel("Created to").fill("2020-01-31");
+  await expect(page.getByText("No tickets match the filters").first()).toBeVisible();
+
+  await page.getByLabel("Created from").fill(today);
+  await expect(page.getByRole("alert")).toHaveText("The first date must be before the last one.");
+
+  await page.getByLabel("Created to").fill(today);
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(await card(page, "Pending", title)).toBeVisible();
+  await page.screenshot({ path: info.outputPath("filters.png") });
+});
+
+test("a slow answer to an old filter does not replace the current one", async ({ page, request }) => {
+  await createByApi(request, title, START);
+  await page.goto("/");
+  await expect(await card(page, "In progress", title)).toBeVisible();
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/tickets?status=PENDING", async (route) => {
+    const response = await route.fetch();
+    await held;
+    await route.fulfill({ response });
+  });
+
+  const status = page.getByRole("region", { name: "Ticket board" }).getByLabel("Status");
+  await status.selectOption("Pending");
+  await status.selectOption("In progress");
+  await expect(await card(page, "In progress", title)).toBeVisible();
+  const late = page.waitForResponse("**/tickets?status=PENDING");
+  release();
+  await late;
+  await page.waitForTimeout(200);
+  await expect(await card(page, "In progress", title)).toBeVisible();
+});
+
+test("a ticket hidden by the filters is still confirmed when it is created", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("region", { name: "Ticket board" }).getByLabel("Status").selectOption("Resolved");
+  const button = page.getByRole("button", { name: "New ticket" });
+  if (await button.isVisible()) await button.click();
+  await page.getByLabel("Title").fill(title);
+  await page.getByLabel("Equipment or site").fill("ATM-0451");
+  await page.getByLabel("Description").fill("No power.");
+  await page.getByLabel("Reported by").fill("Carla Medina");
+  await page.getByRole("button", { name: "Create ticket" }).click();
+
+  await expect(page.getByRole("status")).toHaveText(/^Ticket #\d+ created$/);
+  await expect(page.getByRole("button", { name: title })).toHaveCount(0);
+});
+
+test("the board does not look empty while a new filter is loading", async ({ page, request }) => {
+  await createByApi(request, title, START);
+  await page.goto("/");
+  const status = page.getByRole("region", { name: "Ticket board" }).getByLabel("Status");
+  await status.selectOption("Resolved");
+  await expect(page.locator(".board")).toHaveAttribute("aria-busy", "false");
+  await expect(page.locator(".skeleton")).toHaveCount(0);
+
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/tickets?status=IN_PROGRESS", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await status.selectOption("In progress");
+  await expect(page.locator(".board")).toHaveAttribute("aria-busy", "true");
+  await expect(page.getByText("No tickets in progress")).toHaveCount(0);
+  release();
+  await expect(await card(page, "In progress", title)).toBeVisible();
 });

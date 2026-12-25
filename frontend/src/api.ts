@@ -32,6 +32,13 @@ export interface Operator {
   name: string;
 }
 
+/** Empty values mean "no filter". Dates are days, as YYYY-MM-DD. */
+export interface TicketFilters {
+  status: Status | "";
+  date_from: string;
+  date_to: string;
+}
+
 export type NewTicket = Pick<Ticket, "title" | "asset_code" | "description" | "reported_by">;
 
 export class ApiError extends Error {
@@ -73,13 +80,18 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
 }
 
 export const api = {
-  listTickets: () => request<Ticket[]>("GET", "/tickets"),
+  listTickets: (filters: TicketFilters) => {
+    const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value));
+    return request<Ticket[]>("GET", query.size > 0 ? `/tickets?${query}` : "/tickets");
+  },
   getTicket: (id: number) => request<Ticket>("GET", `/tickets/${id}`),
   getHistory: (id: number) => request<HistoryEvent[]>("GET", `/tickets/${id}/history`),
   listOperators: () => request<Operator[]>("GET", "/operators"),
   createTicket: (ticket: NewTicket) => request<Ticket>("POST", "/tickets", ticket),
   changeStatus: (id: number, to_status: Status, comment: string | null, actor: string) =>
     request<Ticket>("POST", `/tickets/${id}/transitions`, { to_status, comment, actor }),
+  assignTicket: (id: number, operator_id: number | null, actor: string) =>
+    request<Ticket>("PATCH", `/tickets/${id}/assignment`, { operator_id, actor }),
   addComment: (id: number, comment: string, actor: string) =>
     request<HistoryEvent>("POST", `/tickets/${id}/comments`, { comment, actor }),
 };
