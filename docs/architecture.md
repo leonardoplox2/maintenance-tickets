@@ -61,6 +61,8 @@ The same three services run in both environments. Only the environment variables
 | API | Container | Service with a public URL |
 | MySQL 8 | Container with a volume | Service reached by the API over the private network |
 
+The steps and variables for Railway are in [deployment.md](deployment.md).
+
 ### Installing the database
 
 `DELIMITER` is a command of the `mysql` client, not SQL, so scripts that use it only work in that

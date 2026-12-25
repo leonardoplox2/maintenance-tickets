@@ -230,3 +230,8 @@ Haz el paso 4 y luego detente: Fase 4: backend con dominio, servicios, repositor
 ````text
 Haz el paso 5 y luego detente: Fase 5 - Frontend: formulario, tablero, detalle, historial y conexión con la API
 ````
+
+## Phase 6, deployment - 2026-12-25
+
+This phase had no prompt of its own. It was started with a short "continue" message and follows the
+deployment section of Prompt 1.
