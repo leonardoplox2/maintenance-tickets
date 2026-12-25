@@ -1,0 +1,6 @@
+# Send only what the API image needs, so secrets and local files never reach it.
+*
+!backend/app
+!backend/requirements.txt
+!database
+**/__pycache__

@@ -28,5 +28,42 @@ services:
       - /var/lib/mysql
     healthcheck: *mysql-health
 
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    # On Railway, the installer runs as a pre-deploy command.
+    command: sh -c "python -m app.install_db && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN}
+      APP_TIMEZONE: ${APP_TIMEZONE}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  frontend:
+    build:
+      context: frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL}
+    ports:
+      # Same address as the development server, so the settings in .env work for both.
+      - "127.0.0.1:5173:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+
 volumes:
   db-data:
