@@ -1,8 +1,9 @@
 # AI Prompts
 
 This project was built with an AI coding assistant (Claude Code). This file has the prompts that
-defined and built it, in order and in their original language (Spanish). They are verbatim, except
-for a section about personal study notes that was left out of Prompt 1.
+defined and built it, in order and in their original language (Spanish). They are verbatim, with
+two exceptions: a section about personal study notes was left out of Prompt 1, and the prompts marked
+"edited for clarity" were short chat messages, reworded here to state the request in full.
 
 Short messages are included when they started a phase or changed the project. The rest are not:
 questions, publishing steps, screenshots and errors sent while creating the server, and edits to this
@@ -215,10 +216,10 @@ Estamos en el Día 1. Ejecuta la Fase 0 y continúa directamente con la Fase 1, 
 Haz el paso 2 y luego detente: Diseño restante: diagrama de arquitectura, diagrama de estados y mockup
 ````
 
-## Prompt 3 - 2026-12-24 - Phase 3, database
+## Prompt 3 - 2026-12-24 - Phase 3, database (edited for clarity)
 
 ````text
-sigamos
+Continúa con la siguiente fase del plan: Fase 3, base de datos.
 ````
 
 It continued with the next phase, following the database section of Prompt 1.
@@ -235,26 +236,26 @@ Haz el paso 4 y luego detente: Fase 4: backend con dominio, servicios, repositor
 Haz el paso 5 y luego detente: Fase 5 - Frontend: formulario, tablero, detalle, historial y conexión con la API
 ````
 
-## Prompt 6 - 2026-12-25 - Phase 6, deployment
+## Prompt 6 - 2026-12-25 - Phase 6, deployment (edited for clarity)
 
 ````text
-sigamos con el dia 4
+Continúa con el Día 4 del plan, empezando por la Fase 6: despliegue.
 ````
 
 It continued with the next phase, following the deployment section of Prompt 1.
 
-## Prompt 7 - 2026-12-25 - Leaving Railway
+## Prompt 7 - 2026-12-25 - Leaving Railway (edited for clarity)
 
 ````text
-pero no quiero pagar la version
+No quiero pagar el plan de Railway. Busquemos una alternativa sin costo.
 ````
 
 Sent after Railway blocked the new account and asked for a paid plan.
 
-## Prompt 8 - 2026-12-25 - Moving to Azure
+## Prompt 8 - 2026-12-25 - Moving to Azure (edited for clarity)
 
 ````text
-vamos con azuere, entonces como creo primero
+Usaremos Azure para el despliegue. Indícame qué debo crear primero.
 ````
 
 The deployment target changed from Railway to an Azure virtual machine.
