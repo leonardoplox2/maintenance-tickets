@@ -137,6 +137,8 @@ test("an outdated screen shows the current status instead of overwriting it", as
   await page.goto("/");
   await (await card(page, "In progress", title)).click();
   const panel = page.getByRole("dialog", { name: title });
+  // Opening the panel reads the ticket again. The screen is only outdated if that read finished first.
+  await expect(panel.locator(".history li")).toHaveCount(2);
   await panel.getByRole("button", { name: "Resolve ticket" }).click();
   await panel.getByLabel("Diagnosis").fill("Second diagnosis");
 
