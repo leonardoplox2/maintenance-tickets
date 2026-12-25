@@ -236,3 +236,9 @@ Haz el paso 5 y luego detente: Fase 5 - Frontend: formulario, tablero, detalle, 
 This phase had no prompt of its own. It was started with a short "continue" message and follows the
 deployment section of Prompt 1. The target changed from Railway to Azure, because Railway blocked the
 new account.
+
+## Prompt 5 - 2026-12-25 - Phase 7, bonus
+
+````text
+Haz el paso 7 y luego detente: Fase 7: bonus (asignar operador, filtros y avisos)
+````
