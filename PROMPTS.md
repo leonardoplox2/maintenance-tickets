@@ -4,8 +4,9 @@ This project was built with an AI coding assistant (Claude Code). This file has 
 defined and built it, in order and in their original language (Spanish). They are verbatim, except
 for a section about personal study notes that was left out of Prompt 1.
 
-Short chat messages are not included: questions about the schedule, publishing steps, running the
-project locally and edits to this file. Everything else in the repository is in English.
+Short messages are included when they started a phase or changed the project. The rest are not:
+questions, publishing steps, screenshots and errors sent while creating the server, and edits to this
+file. Everything else in the repository is in English.
 
 ## Prompt 1 - 2026-12-23 - Project brief, Phases 0 and 1
 
@@ -214,36 +215,57 @@ Estamos en el Día 1. Ejecuta la Fase 0 y continúa directamente con la Fase 1, 
 Haz el paso 2 y luego detente: Diseño restante: diagrama de arquitectura, diagrama de estados y mockup
 ````
 
-## Phase 3, database - 2026-12-24
+## Prompt 3 - 2026-12-24 - Phase 3, database
 
-This phase had no prompt of its own. It was started with a short "continue" message and follows the
-database section of Prompt 1.
+````text
+sigamos
+````
 
-## Prompt 3 - 2026-12-24 - Phase 4, backend
+It continued with the next phase, following the database section of Prompt 1.
+
+## Prompt 4 - 2026-12-24 - Phase 4, backend
 
 ````text
 Haz el paso 4 y luego detente: Fase 4: backend con dominio, servicios, repositorios, endpoints, errores y pruebas
 ````
 
-## Prompt 4 - 2026-12-24 - Phase 5, frontend
+## Prompt 5 - 2026-12-24 - Phase 5, frontend
 
 ````text
 Haz el paso 5 y luego detente: Fase 5 - Frontend: formulario, tablero, detalle, historial y conexión con la API
 ````
 
-## Phase 6, deployment - 2026-12-25
+## Prompt 6 - 2026-12-25 - Phase 6, deployment
 
-This phase had no prompt of its own. It was started with a short "continue" message and follows the
-deployment section of Prompt 1. The target changed from Railway to Azure, because Railway blocked the
-new account.
+````text
+sigamos con el dia 4
+````
 
-## Prompt 5 - 2026-12-25 - Phase 7, bonus
+It continued with the next phase, following the deployment section of Prompt 1.
+
+## Prompt 7 - 2026-12-25 - Leaving Railway
+
+````text
+pero no quiero pagar la version
+````
+
+Sent after Railway blocked the new account and asked for a paid plan.
+
+## Prompt 8 - 2026-12-25 - Moving to Azure
+
+````text
+vamos con azuere, entonces como creo primero
+````
+
+The deployment target changed from Railway to an Azure virtual machine.
+
+## Prompt 9 - 2026-12-25 - Phase 7, bonus
 
 ````text
 Haz el paso 7 y luego detente: Fase 7: bonus (asignar operador, filtros y avisos)
 ````
 
-## Prompt 6 - 2026-12-25 - Phase 8, quality and delivery
+## Prompt 10 - 2026-12-25 - Phase 8, quality and delivery
 
 ````text
 Haz el paso 8 y luego detente: Fase 8: README en inglés, revisión final y entrega
