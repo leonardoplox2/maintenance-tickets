@@ -242,3 +242,9 @@ new account.
 ````text
 Haz el paso 7 y luego detente: Fase 7: bonus (asignar operador, filtros y avisos)
 ````
+
+## Prompt 6 - 2026-12-25 - Phase 8, quality and delivery
+
+````text
+Haz el paso 8 y luego detente: Fase 8: README en inglés, revisión final y entrega
+````
