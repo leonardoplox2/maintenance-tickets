@@ -271,3 +271,9 @@ Haz el paso 7 y luego detente: Fase 7: bonus (asignar operador, filtros y avisos
 ````text
 Haz el paso 8 y luego detente: Fase 8: README en inglés, revisión final y entrega
 ````
+
+## Prompt 11 - 2026-12-25 - Phase 9, defense
+
+````text
+Haz el paso 9 y luego detente: Fase 9: guion en inglés de 5 a 7 minutos y 15 preguntas del comité con respuestas
+````

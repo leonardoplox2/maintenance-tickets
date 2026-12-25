@@ -164,7 +164,7 @@ without a diagnosis.
 
 - **Rules are checked twice.** The domain gives fast, clear answers and is easy to unit test. The
   stored procedure repeats the check on a locked row, because the status can change between the API's
-  read and its write. An automated test will confirm that both definitions match.
+  read and its write. An automated test confirms that both definitions match.
 - **The stored procedure owns the transaction.** The status update and its history record are
   committed together, so a ticket can never change status without leaving a trace.
 - **409 and 422 mean different things.** 409: the request conflicts with the current status of the
