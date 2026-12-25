@@ -1,16 +1,24 @@
 {
 	admin off
-	# Railway provides HTTPS in front of this server.
-	auto_https off
 }
 
-:{$PORT:8080} {
-	root * /srv
+# With a domain name, Caddy also gets and renews the HTTPS certificate. Without one, it serves plain
+# HTTP on port 8080 for local use.
+{$SITE_ADDRESS::8080} {
 	encode gzip
-	file_server
+
+	# In production the API shares the public address with the frontend and has no port of its own.
+	@api path /api/* /health
+	handle @api {
+		reverse_proxy api:8000
+	}
+	handle {
+		root * /srv
+		file_server
+	}
 
 	header {
-		Content-Security-Policy "default-src 'self'; img-src 'self' data:; connect-src {$VITE_API_URL}; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'self'; img-src 'self' data:; connect-src 'self' {$VITE_API_URL}; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
 		X-Content-Type-Options nosniff
 		Referrer-Policy no-referrer
 		-Server

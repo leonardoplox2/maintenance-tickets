@@ -1,0 +1,22 @@
+# Changes for the server. deploy/deploy.sh applies this file on top of docker-compose.yml.
+services:
+  db:
+    restart: unless-stopped
+
+  api:
+    restart: unless-stopped
+
+  # The only service open to the internet. The others only listen inside the server.
+  frontend:
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Keeps the certificates, because the issuer limits how many can be requested.
+      - caddy-data:/data
+
+volumes:
+  caddy-data:

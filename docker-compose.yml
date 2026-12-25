@@ -32,8 +32,6 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
-    # On Railway, the installer runs as a pre-deploy command.
-    command: sh -c "python -m app.install_db && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"
     environment:
       DB_HOST: db
       DB_PORT: 3306

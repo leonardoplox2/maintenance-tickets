@@ -14,5 +14,5 @@ COPY database /srv/database
 RUN useradd --system app
 USER app
 
-# Railway chooses the port.
-CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+# Prepares the database first, so a new version never runs against old procedures.
+CMD ["sh", "-c", "python -m app.install_db && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]

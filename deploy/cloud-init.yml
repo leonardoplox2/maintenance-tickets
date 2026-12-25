@@ -1,0 +1,11 @@
+#cloud-config
+# Paste into "Custom data" when creating the Azure virtual machine (Ubuntu 24.04).
+package_update: true
+packages:
+  - docker.io
+  - docker-compose-v2
+  - docker-buildx
+  - git
+swap:
+  filename: /swapfile
+  size: 2G
