@@ -1,57 +1,50 @@
-# Deployment on Railway
+# Deployment on Azure
 
-Three services in one project: `MySQL`, `api` and `frontend`. The service names matter, because the
-variables below refer to them. The settings live in the Railway dashboard: its `railway.json` files are
-deprecated and stop working on 2027-01-01.
+One Ubuntu virtual machine runs the same three containers used locally. Only the web server is open to
+the internet: it serves the frontend, sends `/api` to the API and manages the HTTPS certificate. The API
+and MySQL only listen inside the server.
 
-## 1. MySQL
+```mermaid
+flowchart LR
+    B[Browser] -->|"HTTPS 443"| C["Caddy: frontend and proxy"]
+    C -->|"/api"| A[API]
+    A --> D[(MySQL 8.4)]
+```
 
-Add the MySQL database from the Railway menu. The project targets MySQL 8, so check the image in
-**Settings > Source** and set it to `mysql:8.4` **before the first deploy**. Do not turn on public access:
-only the API needs the database, and it uses the private network.
+## Why Azure and a single machine
 
-## 2. API
+The plan was Railway, but it blocked the new account and asked for a paid plan. Azure is also allowed by
+the challenge and has a student offer. Since the application already ran in containers, only the place
+where they run had to change.
 
-| Setting | Value |
-|---------|-------|
-| Source | This repository, branch `main` |
-| Root directory | `/` (the image also needs `database/`) |
-| Watch paths | `/backend/**` and `/database/**` |
-| Pre-deploy command | `python -m app.install_db` |
-| Healthcheck path | `/health` |
+The trade-off is that everything stops if the machine stops. That is acceptable for this challenge. A
+production system would use a managed database with backups.
 
-| Variable | Value |
-|----------|-------|
-| `RAILWAY_DOCKERFILE_PATH` | `/backend/Dockerfile` |
-| `DB_HOST` | `${{MySQL.MYSQLHOST}}` |
-| `DB_PORT` | `${{MySQL.MYSQLPORT}}` |
-| `DB_NAME` | `${{MySQL.MYSQLDATABASE}}` |
-| `DB_USER` | `${{MySQL.MYSQLUSER}}` |
-| `DB_PASSWORD` | `${{MySQL.MYSQLPASSWORD}}` |
-| `FRONTEND_ORIGIN` | `https://${{frontend.RAILWAY_PUBLIC_DOMAIN}}` |
-| `APP_TIMEZONE` | `America/Lima` |
+## First deployment
 
-No password is copied by hand. Railway fills in the references.
+1. Create a virtual machine with Ubuntu 24.04 and SSH key access. Paste
+   [`deploy/cloud-init.yml`](../deploy/cloud-init.yml) into **Custom data**, which installs Docker.
+2. Open ports 80 and 443 to everyone, and port 22 only to your own IP address.
+3. Give the public IP address a DNS name label. The result looks like
+   `name.region.cloudapp.azure.com`.
+4. Connect with SSH and run:
 
-## 3. Frontend
+```bash
+cloud-init status --wait
+git clone https://github.com/leonardoplox2/maintenance-tickets.git
+cd maintenance-tickets
+sudo ./deploy/deploy.sh name.region.cloudapp.azure.com
+```
 
-| Setting | Value |
-|---------|-------|
-| Source | This repository, branch `main` |
-| Root directory | `/frontend` |
-| Watch paths | `/frontend/**` |
-| Healthcheck path | `/` |
+The script creates `.env` with a random database password that never leaves the server, builds the images
+and starts everything. The tables, stored procedures and seed data are installed when the API starts.
 
-| Variable | Value |
-|----------|-------|
-| `VITE_API_URL` | `https://${{api.RAILWAY_PUBLIC_DOMAIN}}` |
+## Updates
 
-Generate a public domain for `api` and for `frontend` in **Settings > Networking**. Both must exist before
-the final build: Vite writes the API address into the JavaScript, and the API only accepts requests from
-the frontend's domain. If a domain changes, redeploy both services.
+```bash
+cd maintenance-tickets
+git pull
+sudo ./deploy/deploy.sh
+```
 
-## Known limits
-
-- The API connects with the user that Railway creates, which is the administrator of that database.
-  A production system would use a user limited to this schema.
-- On the free plan, services sleep when idle, so the first request after a pause is slow.
+Tickets are kept, because MySQL stores them in a Docker volume.

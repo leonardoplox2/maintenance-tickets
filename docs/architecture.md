@@ -35,7 +35,8 @@ flowchart TB
 ```
 
 The React app runs in the browser, so the browser is what calls the API. That is why the API needs
-CORS, limited to the frontend's domain.
+CORS, limited to the frontend's domain. In production both share one address, and CORS still blocks any
+other website.
 
 ## Layers
 
@@ -55,19 +56,19 @@ errors are logged on the server, and the client receives a generic message.
 
 The same three services run in both environments. Only the environment variables change.
 
-| Service | Local (Docker Compose) | Production (Railway) |
+| Service | Local (Docker Compose) | Production (Azure virtual machine) |
 |---------|------------------------|----------------------|
-| Frontend | Container | Service with a public URL |
-| API | Container | Service with a public URL |
-| MySQL 8 | Container with a volume | Service reached by the API over the private network |
+| Frontend | Container | Container with the public URL and HTTPS |
+| API | Container | Container reached through the frontend's web server |
+| MySQL 8 | Container with a volume | Container with a volume, not reachable from the internet |
 
-The steps and variables for Railway are in [deployment.md](deployment.md).
+The deployment steps are in [deployment.md](deployment.md).
 
 ### Installing the database
 
 `DELIMITER` is a command of the `mysql` client, not SQL, so scripts that use it only work in that
 client. We avoid it: each stored procedure lives in its own file, and a small Python script sends each
-file to the server as one statement. The same script runs locally and on Railway, and it is safe to
+file to the server as one statement. The same script runs locally and on the server, and it is safe to
 run more than once.
 
 ```bash
